@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Interview at ISC — Talent Acquisition Partner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B1F33;
+    --ink-soft: #1F3A56;
+    --paper: #F7F4EE;
+    --paper-warm: #EFE9DD;
+    --accent: #D86B3C;
+    --accent-soft: #F2C9B2;
+    --rule: #D9D2C3;
+    --muted: #6B7A8A;
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'Inter Tight', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(12px);
+    background: rgba(247, 244, 238, 0.85);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+
+  nav.scrolled { border-bottom-color: var(--rule); }
+
+  .logo {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .logo span { color: var(--accent); }
+
+  nav ul {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  nav ul a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  nav ul a:hover { color: var(--accent); }
+
+  nav ul a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  nav ul a:hover::after { width: 100%; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 80px;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+    align-items: center;
+  }
+
+  .hero-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.1s;
+  }
+
+  .hero-label::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-weight: 400;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 300;
+  }
+
+  .hero-intro {
+    font-size: 19px;
+    line-height: 1.55;
+    max-width: 560px;
+    color: var(--ink-soft);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-meta div {
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+  }
+
+  .hero-meta .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .hero-meta .value {
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .hero-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px 36px;
+    border-radius: 2px;
+    position: relative;
+    transform: rotate(1.5deg);
+    opacity: 0;
+    animation: fadeUpRotate 0.9s ease forwards 0.5s;
+    box-shadow: 0 20px 60px rgba(11, 31, 51, 0.15);
+  }
+
+  .hero-card::before {
+    content: 'FOR YOUR EYES';
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: var(--accent);
+    color: var(--paper);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    padding: 4px 10px;
+    font-weight: 600;
+  }
+
+  .hero-card h3 {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .hero-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.85;
+    margin-bottom: 16px;
+  }
+
+  .hero-card .signed {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(247, 244, 238, 0.2);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 15px;
+  }
+
+  .hero-card .signed small {
+    display: block;
+    font-family: var(--body);
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-top: 4px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUpRotate {
+    from { opacity: 0; transform: translateY(20px) rotate(0deg); }
+    to { opacity: 1; transform: translateY(0) rotate(1.5deg); }
+  }
+
+  /* Sections */
+  section {
+    padding: 120px 48px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-label .num {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 15px;
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    margin-bottom: 48px;
+    max-width: 900px;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 300;
+  }
+
+  /* About section */
+  .about {
+    background: var(--paper-warm);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-lead p {
+    font-family: var(--display);
+    font-size: 24px;
+    line-height: 1.4;
+    color: var(--ink);
+    font-weight: 400;
+    margin-bottom: 24px;
+  }
+
+  .about-lead p em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .about-body p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .stat .num {
+    font-family: var(--display);
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .stat .num em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .stat .desc {
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    max-width: 240px;
+  }
+
+  /* Role section */
+  .role-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .role-meta {
+    position: sticky;
+    top: 120px;
+  }
+
+  .role-tag {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8px 14px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .role-meta h3 {
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .role-details {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .role-details dl {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px 20px;
+    font-size: 14px;
+  }
+
+  .role-details dt {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+
+  .role-details dd {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .role-content h4 {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 500;
+    margin: 40px 0 16px;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .role-content h4:first-child { margin-top: 0; }
+
+  .role-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  .role-content ul {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .role-content li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .role-content li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Process timeline */
+  .process {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .process .section-label { color: var(--accent-soft); }
+  .process .section-label::before { background: var(--accent-soft); }
+  .process .section-label .num { color: rgba(247, 244, 238, 0.5); }
+
+  .process h2 { color: var(--paper); }
+  .process h2 em { color: var(--accent-soft); }
+
+  .process-intro {
+    max-width: 640px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(247, 244, 238, 0.75);
+    margin-bottom: 64px;
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    position: relative;
+    margin-bottom: 48px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: rgba(247, 244, 238, 0.2);
+  }
+
+  .stage-btn {
+    background: none;
+    border: none;
+    color: var(--paper);
+    text-align: left;
+    padding: 0 8px;
+    cursor: pointer;
+    font-family: inherit;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .stage-btn .dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1px solid rgba(247, 244, 238, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stage-btn.active .dot,
+  .stage-btn:hover .dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.1);
+  }
+
+  .stage-btn .stage-name {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .stage-btn .stage-time {
+    font-size: 11px;
+    color: rgba(247, 244, 238, 0.5);
+    letter-spacing: 0.06em;
+  }
+
+  .stage-btn.active .stage-name { color: var(--accent-soft); }
+
+  .stage-detail {
+    background: rgba(247, 244, 238, 0.04);
+    border: 1px solid rgba(247, 244, 238, 0.1);
+    padding: 48px;
+    border-radius: 2px;
+    min-height: 280px;
+    position: relative;
+  }
+
+  .stage-panel {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .stage-panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stage-panel .stage-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(247, 244, 238, 0.1);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .stage-panel h3 {
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--accent-soft);
+  }
+
+  .stage-panel .duration {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(247, 244, 238, 0.6);
+    padding: 6px 12px;
+    border: 1px solid rgba(247, 244, 238, 0.2);
+  }
+
+  .stage-panel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .stage-panel h5 {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .stage-panel p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: rgba(247, 244, 238, 0.85);
+    margin-bottom: 16px;
+  }
+
+  .stage-panel ul {
+    list-style: none;
+  }
+
+  .stage-panel li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(247, 244, 238, 0.85);
+  }
+
+  .stage-panel li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 10px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* Team section */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .person {
+    padding: 32px 28px;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .person::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  .person:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(11, 31, 51, 0.08);
+  }
+
+  .person:hover::before { transform: translateX(0); }
+
+  .person .avatar {
+    width: 64px;
+    height: 64px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .person h4 {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .person .role {
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .person .bio {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  .person .meet-when {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+    font-family: var(--display);
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Prep section */
+  .prep {
+    background: var(--paper-warm);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .prep-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .prep-header h2 { margin-bottom: 0; }
+
+  .prep-progress {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .prep-progress .count {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--accent);
+    font-style: italic;
+    letter-spacing: -0.01em;
+  }
+
+  .prep-progress .count-total {
+    color: var(--muted);
+    font-style: normal;
+  }
+
+  .prep-progress-bar {
+    width: 120px;
+    height: 2px;
+    background: var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prep-progress-bar-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .prep-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  .prep-block h4 {
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    font-weight: 500;
+    font-style: normal;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .prep-block h4::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+  }
+
+  .check-item:last-child { border-bottom: 1px solid var(--rule); }
+
+  .check-item:hover { padding-left: 8px; }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: transparent;
+    background: transparent;
+  }
+
+  .check-item:hover .check-box {
+    border-color: var(--accent);
+  }
+
+  .check-item.checked .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+
+  .check-item.checked .check-box::before {
+    content: '✓';
+    font-weight: 600;
+  }
+
+  .check-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    transition: all 0.25s ease;
+    flex: 1;
+  }
+
+  .check-item.checked .check-text {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--rule);
+    text-decoration-thickness: 1px;
+  }
+
+  .check-text strong {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+    font-size: 15px;
+    transition: all 0.25s ease;
+  }
+
+  .check-item.checked .check-text strong {
+    color: var(--muted);
+  }
+
+  .prep-footer {
+    margin-top: 48px;
+    padding: 24px 28px;
+    background: var(--paper);
+    border-left: 2px solid var(--accent);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 680px;
+  }
+
+  .prep-footer small {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--body);
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* FAQ */
+  .faq-list {
+    margin-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 28px 0;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    transition: color 0.2s;
+    letter-spacing: -0.01em;
+  }
+
+  .faq-q:hover { color: var(--accent); }
+
+  .faq-q .toggle {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    font-family: var(--body);
+    font-weight: 300;
+  }
+
+  .faq-item.open .toggle {
+    transform: rotate(45deg);
+    background: var(--accent);
+    color: var(--paper);
+    border-color: var(--accent);
+  }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 400px;
+    padding-bottom: 28px;
+  }
+
+  .faq-a p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 780px;
+  }
+
+  /* Footer CTA */
+  .cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 140px 48px;
+    text-align: center;
+  }
+
+  .cta h2 {
+    color: var(--paper);
+    margin: 0 auto 24px;
+    max-width: 760px;
+  }
+
+  .cta h2 em { color: var(--accent-soft); }
+
+  .cta p {
+    font-size: 18px;
+    color: rgba(247, 244, 238, 0.75);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--paper);
+    padding: 18px 40px;
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-btn:hover {
+    background: var(--paper);
+    color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .cta-footer {
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(247, 244, 238, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(247, 244, 238, 0.5);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .cta-footer .logo { color: var(--paper); }
+  .cta-footer .logo span { color: var(--accent); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    section, .hero, .cta { padding-left: 24px; padding-right: 24px; }
+    .hero { padding-top: 100px; }
+    .hero-grid, .about-grid, .role-grid, .prep-grid { grid-template-columns: 1fr; gap: 48px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .timeline::before { display: none; }
+    .stage-btn .stage-name { font-size: 11px; }
+    .stage-btn .stage-time { display: none; }
+    .stage-btn .dot { width: 36px; height: 36px; font-size: 14px; }
+    .stage-panel-grid { grid-template-columns: 1fr; gap: 24px; }
+    .stage-detail { padding: 28px; }
+    .stats { grid-template-columns: 1fr; gap: 32px; }
+    .role-meta { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">ISC<span>.</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#role">The Role</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#prep">Prep</a></li>
+    <li><a href="#faq">FAQs</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-label">Interview Pack · Prepared for you</div>
+      <h1>Welcome<br>to <em>what's next.</em></h1>
+      <p class="hero-intro">
+        You've been invited to interview for the Talent Acquisition Partner role at ISC. This pack is your companion through the process — who we are, what we're looking for, and exactly what to expect at every stage. No games. No surprises. Just the context you need to show up as yourself.
+      </p>
+      <div class="hero-meta">
+        <div>
+          <div class="label">Role</div>
+          <div class="value">TA Partner</div>
+        </div>
+        <div>
+          <div class="label">Location</div>
+          <div class="value">Remote · UK</div>
+        </div>
+        <div>
+          <div class="label">Process</div>
+          <div class="value">5 stages · ~3 weeks</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>A quick note before you read on.</h3>
+      <p>We've built this pack because interviewing is a two-way thing. You're evaluating us as much as we're evaluating you, and both of us deserve a proper shot at getting the decision right.</p>
+      <p>Read what's useful. Skip what isn't. Come with questions.</p>
+      <div class="signed">
+        With you every step,
+        <small>The ISC Talent Team</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-label"><span class="num">01</span> About ISC</div>
+    <h2>We've spent two decades rethinking how <em>technology companies hire.</em></h2>
+    <div class="about-grid">
+      <div class="about-lead">
+        <p>ISC is a global talent acquisition firm built for the software and technology sector. We're not an agency. We're not an RPO. We're something <em>different.</em></p>
+        <p>Our Workstream model gives companies predictable, fixed-cost recruiting that scales with demand — and gives our TA Partners the kind of work that actually moves businesses forward.</p>
+      </div>
+      <div class="about-body">
+        <p>We work with startups building their first TA function, growth-stage companies scaling from Series A to IPO, and enterprise teams who need a force multiplier. The common thread: we embed deeply, we operate as part of the team, and we stay.</p>
+        <p>Our average client partnership is over four years. That's not an accident. It's what happens when you treat TA as a craft, not a transaction.</p>
+        <p>If you've ever wanted to do recruitment work that feels like real business partnership — not CV farming, not ticket-clearing — you're in the right place.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="num">+<em>2,000</em></div>
+        <div class="desc">Candidates hired across our client base</div>
+      </div>
+      <div class="stat">
+        <div class="num">$<em>3.5k</em></div>
+        <div class="desc">Average cost-per-hire (70%+ below market)</div>
+      </div>
+      <div class="stat">
+        <div class="num">+<em>4</em> yrs</div>
+        <div class="desc">Average length of our client partnerships</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLE -->
+<section id="role">
+  <div class="container">
+    <div class="section-label"><span class="num">02</span> The Role</div>
+    <h2>Talent Acquisition Partner — <em>what you'll actually do.</em></h2>
+    <div class="role-grid">
+      <div class="role-meta">
+        <span class="role-tag">Now Hiring</span>
+        <h3>Talent Acquisition Partner</h3>
+        <p style="color: var(--ink-soft); font-size: 15px; line-height: 1.6;">Embedded with one of our technology clients. Full ownership of the hiring process from brief to offer. Supported by the wider ISC team and our Workstream infrastructure.</p>
+        <div class="role-details">
+          <dl>
+            <dt>Base</dt><dd>£55-70k DOE</dd>
+            <dt>Bonus</dt><dd>Performance-based</dd>
+            <dt>Location</dt><dd>Remote (UK)</dd>
+            <dt>Reports to</dt><dd>Sabrina Carter</dd>
+            <dt>Start</dt><dd>Flexible</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="role-content">
+        <h4>What the role looks like</h4>
+        <p>You'll own end-to-end hiring for one of our technology clients — likely a growth-stage software business with aggressive hiring targets and a small internal team. You're not a sourcer. You're not a coordinator. You're the TA function, embedded.</p>
+
+        <h4>Day-to-day, that means</h4>
+        <ul>
+          <li>Running intake sessions with hiring managers and turning vague briefs into sharp, workable role specs</li>
+          <li>Building and executing sourcing strategies across LinkedIn, referrals, communities, and direct outreach</li>
+          <li>Owning the candidate experience end-to-end — first message through signed contract</li>
+          <li>Running structured interview processes and coaching hiring managers on assessment</li>
+          <li>Reporting on pipeline health, time-to-fill, and cost-per-hire to client leadership</li>
+          <li>Working with the ISC team to share intel, playbooks, and lessons across clients</li>
+        </ul>
+
+        <h4>Who you probably are</h4>
+        <p>You've got 4+ years of TA experience, ideally with exposure to both agency and in-house worlds. You know how to run a req from scratch without anyone holding your hand. You've hired software engineers, product managers, or GTM roles at pace.</p>
+        <p>You're a strong communicator — the kind of person hiring managers actually listen to. You push back when a brief is wrong. You don't spam candidates. You care about the work.</p>
+
+        <h4>Nice to have, not required</h4>
+        <ul>
+          <li>Experience with Ashby, Greenhouse, or Lever</li>
+          <li>A portfolio of great hires you can walk us through</li>
+          <li>Some kind of domain specialism (engineering, GTM, exec)</li>
+          <li>Opinions about AI's role in recruiting — we want to hear them</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-label"><span class="num">03</span> The Process</div>
+    <h2>Five stages. Roughly three weeks. <em>No black boxes.</em></h2>
+    <p class="process-intro">Click any stage below to see exactly what happens, who you'll meet, and how to prep. We've designed this process to give you real signal on whether this is the right fit — for both of us.</p>
+
+    <div class="timeline" role="tablist">
+      <button class="stage-btn active" data-stage="1" role="tab">
+        <div class="dot">01</div>
+        <div class="stage-name">Intro Call</div>
+        <div class="stage-time">30 min</div>
+      </button>
+      <button class="stage-btn" data-stage="2" role="tab">
+        <div class="dot">02</div>
+        <div class="stage-name">Hiring Manager</div>
+        <div class="stage-time">45 min</div>
+      </button>
+      <button class="stage-btn" data-stage="3" role="tab">
+        <div class="dot">03</div>
+        <div class="stage-name">Case Study</div>
+        <div class="stage-time">60 min</div>
+      </button>
+      <button class="stage-btn" data-stage="4" role="tab">
+        <div class="dot">04</div>
+        <div class="stage-name">Team Chat</div>
+        <div class="stage-time">45 min</div>
+      </button>
+      <button class="stage-btn" data-stage="5" role="tab">
+        <div class="dot">05</div>
+        <div class="stage-name">Offer</div>
+        <div class="stage-time">Fast</div>
+      </button>
+    </div>
+
+    <div class="stage-detail">
+      <div class="stage-panel active" data-panel="1">
+        <div class="stage-heading">
+          <h3>01 · The Intro Call</h3>
+          <span class="duration">30 minutes · Video</span>
+        </div>
+        <div class="stage-panel-grid">
+          <div>
+            <h5>What happens</h5>
+            <p>A conversational call with someone from our internal talent team. We'll walk you through the role, the client, and the Workstream model in more depth. You'll get space to ask anything — comp, structure, how we actually work.</p>
+            <p>No technical grilling. No trick questions. We're just checking there's real mutual interest before we take up more of your time.</p>
+          </div>
+          <div>
+            <h5>How to prep</h5>
+            <ul>
+              <li>Read this pack. All of it.</li>
+              <li>Have your "why this, why now" answer ready</li>
+              <li>Bring 2-3 genuinely curious questions about the role or ISC</li>
+              <li>Think about what your ideal next role looks like — we want to know if we can actually be that</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-panel" data-panel="2">
+        <div class="stage-heading">
+          <h3>02 · Hiring Manager Deep-Dive</h3>
+          <span class="duration">45 minutes · Video</span>
+        </div>
+        <div class="stage-panel-grid">
+          <div>
+            <h5>What happens</h5>
+            <p>A proper conversation with Sabrina Carter, Head of Delivery. This is where we get into your experience — roles you've owned, problems you've solved, how you operate when things get hard.</p>
+            <p>Expect questions about specific hires, specific challenges, specific decisions. We care less about polished stories than real detail.</p>
+          </div>
+          <div>
+            <h5>How to prep</h5>
+            <ul>
+              <li>Pick 2-3 hires you're genuinely proud of and be ready to walk through them start to finish</li>
+              <li>Think about a time a hire went wrong — what you learned, what you'd do differently</li>
+              <li>Know your numbers: time-to-fill, offer acceptance rate, anything you can quantify</li>
+              <li>Come with questions about how we partner with hiring managers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-panel" data-panel="3">
+        <div class="stage-heading">
+          <h3>03 · The Case Study</h3>
+          <span class="duration">60 minutes · Video · Pre-work</span>
+        </div>
+        <div class="stage-panel-grid">
+          <div>
+            <h5>What happens</h5>
+            <p>We'll send you a real (anonymised) role we've worked on. You'll have 3-5 days to build a sourcing strategy and a 30-day plan. Then you'll walk us through your thinking over a 60-minute session.</p>
+            <p>We're not looking for a perfect answer. We want to see how you think, how you prioritise, and how you defend your choices when we push back.</p>
+          </div>
+          <div>
+            <h5>How to prep</h5>
+            <ul>
+              <li>Read the brief twice before you start building</li>
+              <li>Don't over-polish the deck — we care about substance</li>
+              <li>Be ready to explain the trade-offs in your approach</li>
+              <li>Have a POV. "It depends" is rarely the right answer</li>
+              <li>Budget ~4-5 hours for the prep. We're not trying to eat your week.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-panel" data-panel="4">
+        <div class="stage-heading">
+          <h3>04 · Meet the Team</h3>
+          <span class="duration">45 minutes · Video</span>
+        </div>
+        <div class="stage-panel-grid">
+          <div>
+            <h5>What happens</h5>
+            <p>A more informal conversation with two potential peers — fellow TA Partners on other Workstreams. Less interview, more shop talk. How do we actually work together, what's the culture like, what does a good week look like.</p>
+            <p>This is also your shot to stress-test what you've heard from us so far. Ask them the hard questions.</p>
+          </div>
+          <div>
+            <h5>How to prep</h5>
+            <ul>
+              <li>Not much. Show up as yourself.</li>
+              <li>Have questions about the day-to-day — workload, autonomy, support</li>
+              <li>Ask about something you'd change if you were in their shoes</li>
+              <li>If you're unsure about anything from earlier stages, bring it here</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-panel" data-panel="5">
+        <div class="stage-heading">
+          <h3>05 · Offer & Onboarding</h3>
+          <span class="duration">Within 48 hours of final stage</span>
+        </div>
+        <div class="stage-panel-grid">
+          <div>
+            <h5>What happens</h5>
+            <p>If we're aligned, you'll get a verbal offer within 48 hours of the final stage, followed by a written offer same-day. We'll talk through comp, start date, and any open questions.</p>
+            <p>Onboarding runs two weeks before you're client-facing — brand immersion, Workstream training, tools setup, and shadowing a live search with a peer.</p>
+          </div>
+          <div>
+            <h5>What to expect</h5>
+            <ul>
+              <li>Full transparency on comp and progression</li>
+              <li>Reference checks (we'll ask for 2, one manager one peer)</li>
+              <li>Space to negotiate — we don't lowball</li>
+              <li>Detailed written feedback if it's a no, usually within 3 days</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="section-label"><span class="num">04</span> Who You'll Meet</div>
+    <h2>The people on the <em>other side of the table.</em></h2>
+    <div class="team-grid">
+      <div class="person">
+        <div class="avatar">AS</div>
+        <h4>Alex Santana</h4>
+        <div class="role">Founder & CEO</div>
+        <p class="bio">Started ISC after a career in DoD Counterintelligence taught him how to find the right people in unlikely places. Built the Workstream model from the ground up. Deeply curious about how AI reshapes TA.</p>
+        <div class="meet-when">You'll meet Alex if you reach the final stages.</div>
+      </div>
+      <div class="person">
+        <div class="avatar">SC</div>
+        <h4>Sabrina Carter</h4>
+        <div class="role">Head of Delivery</div>
+        <p class="bio">17 years at ISC. Runs our delivery engine and manages the TA Partner team. Known for turning complicated global searches into calm, structured processes. Your likely manager.</p>
+        <div class="meet-when">You'll meet Sabrina in Stage 02.</div>
+      </div>
+      <div class="person">
+        <div class="avatar">SR</div>
+        <h4>Sandrina Reyes</h4>
+        <div class="role">Senior TA Partner</div>
+        <p class="bio">Joined as an intern 16 years ago and has been here ever since. Specialises in technical and professional services hiring. Warm, consultative, and the person everyone goes to when they're stuck on a req.</p>
+        <div class="meet-when">You'll meet Sandrina in Stage 04.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREP -->
+<section class="prep" id="prep">
+  <div class="container">
+    <div class="section-label"><span class="num">05</span> How to Prepare</div>
+    <div class="prep-header">
+      <h2>A pre-flight checklist. <em>Tick as you go.</em></h2>
+      <div class="prep-progress">
+        <span><span class="count" id="checkCount">0</span><span class="count-total">/9</span></span>
+        <div class="prep-progress-bar"><div class="prep-progress-bar-fill" id="progressFill"></div></div>
+        <span id="progressLabel">Let's go</span>
+      </div>
+    </div>
+    <div class="prep-grid">
+      <div class="prep-block">
+        <h4>Before we meet</h4>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>Read this pack end-to-end</strong>
+            Especially the process section. If something's unclear, flag it before the first call.
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>Pick 2-3 hires you're proud of</strong>
+            Not the easiest ones. The ones that took real craft. Be ready to walk through brief to offer.
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>Know your numbers</strong>
+            Time-to-fill, offer acceptance rate, anything you can quantify. Specifics beat generalisations.
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>Write down your dealbreakers</strong>
+            Comp, structure, flexibility, working pattern. Know what you need before we discuss it.
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>Prep a story about a hire that went wrong</strong>
+            What you learned. What you'd do differently. We care more about this than the wins.
+          </div>
+        </div>
+      </div>
+      <div class="prep-block">
+        <h4>Research worth doing</h4>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>The Workstream model</strong>
+            Read the site. Understand how it's different from RPO and contingency. Form a view.
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>Our client profile</strong>
+            Software and tech, mostly US and global, Series A through enterprise. Who we serve shapes the work.
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>Embedded TA models in general</strong>
+            Search "embedded recruiter" and read a few specs. Spot the patterns, question the ones that don't fit.
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>Us as people</strong>
+            LinkedIn us. Read what we've written. It's fine to ask about things you've seen.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="prep-footer">
+      "Have a view. 'It depends' is rarely the right answer — but 'here's how I'd think about it' almost always is."
+      <small>— Sabrina Carter, Head of Delivery</small>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-label"><span class="num">06</span> Frequently Asked</div>
+    <h2>The stuff <em>you're probably wondering.</em></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Is this remote, hybrid, or office-based?</span>
+          <span class="toggle">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Fully remote within the UK. We have optional co-working days in London roughly once a month, but attendance is genuinely optional. Most of our team is distributed across the UK and Europe.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>What's the comp structure?</span>
+          <span class="toggle">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Base of £55-70k depending on experience, plus a performance bonus tied to delivery metrics on your Workstream. We'll walk you through the exact numbers at the final stage, and we don't lowball. The Workstream model also means there's clear progression into senior and lead roles as you grow.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>How is this different from an in-house TA role?</span>
+          <span class="toggle">+</span>
+        </button>
+        <div class="faq-a">
+          <p>You get the depth of an in-house role — embedded with one client, full ownership of the process — without the politics, the endless stakeholder management, or the feeling of being stuck in one company's systems. You also get the support of a broader TA community at ISC, which most in-house recruiters don't have.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>How is this different from agency work?</span>
+          <span class="toggle">+</span>
+        </button>
+        <div class="faq-a">
+          <p>You're not on contingency. You're not chasing multiple clients at once. You're not incentivised to push candidates into roles that aren't right for them. You work one Workstream at a time, paid a predictable salary, and you're judged on quality of hire — not quantity of placements.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>What happens if I don't get the role?</span>
+          <span class="toggle">+</span>
+        </button>
+        <div class="faq-a">
+          <p>You'll get detailed written feedback within 3 working days of the final decision. If we think you're strong but the timing or fit isn't right for this specific Workstream, we'll ask whether you'd like us to keep you on our radar for future openings. No ghosting. Ever.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>How long does the whole process take?</span>
+          <span class="toggle">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Typically 2.5 to 3 weeks from intro call to offer, assuming diaries align. We'll never drag it out. If we need more time for any reason, we'll tell you why.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Can I ask questions between stages?</span>
+          <span class="toggle">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Absolutely. You'll have a dedicated contact on our internal talent team throughout the process. Email, WhatsApp, phone — whatever works. We'd rather you asked than guessed.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>What does onboarding look like?</span>
+          <span class="toggle">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Two weeks of structured onboarding before you're client-facing. That's brand immersion, Workstream training, tools setup, shadowing a live search with a peer, and meeting the wider team. Then you step into your Workstream with a proper handover and support for your first 90 days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Ready for <em>what's next?</em></h2>
+    <p>If you've read this far, we'd love to hear from you. Apply when you're ready — and bring all the questions you've got.</p>
+    <a href="#" class="cta-btn">Apply for this role →</a>
+    <div class="cta-footer">
+      <div class="logo">ISC<span>.</span></div>
+      <div>© ISC 2026 · Talent Acquisition Made Simple</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Timeline stages
+  const stageBtns = document.querySelectorAll('.stage-btn');
+  const stagePanels = document.querySelectorAll('.stage-panel');
+
+  stageBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const stage = btn.dataset.stage;
+      stageBtns.forEach(b => b.classList.remove('active'));
+      stagePanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`[data-panel="${stage}"]`).classList.add('active');
+    });
+  });
+
+  // FAQ accordion
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    const q = item.querySelector('.faq-q');
+    q.addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+
+  // Prep checklist
+  const checkItems = document.querySelectorAll('.check-item');
+  const checkCount = document.getElementById('checkCount');
+  const progressFill = document.getElementById('progressFill');
+  const progressLabel = document.getElementById('progressLabel');
+  const total = checkItems.length;
+
+  const labels = {
+    0: "Let's go",
+    1: "Nice start",
+    2: "Building momentum",
+    3: "Getting there",
+    4: "Halfway",
+    5: "Good progress",
+    6: "Almost there",
+    7: "Nearly done",
+    8: "One to go",
+    9: "Ready to roll"
+  };
+
+  checkItems.forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('checked');
+      const checked = document.querySelectorAll('.check-item.checked').length;
+      checkCount.textContent = checked;
+      progressFill.style.width = `${(checked / total) * 100}%`;
+      progressLabel.textContent = labels[checked] || "Let's go";
+    });
+  });
+</script>
+
+</body>
+</html>
